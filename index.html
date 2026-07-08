@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jane — 医疗软件开发工程师</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0c0c;
+    --surface: #18181a;
+    --text: #e4e4e7;
+    --text-secondary: #a1a1a8;
+    --accent: #22d3ee;
+    --accent-soft: rgba(34,211,238,.08);
+    --accent-glow: rgba(34,211,238,.25);
+    --border: rgba(255,255,255,.08);
+    --radius: 12px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+    --shadow-md: 0 4px 32px rgba(0,0,0,.4);
+    --font-serif: "Noto Serif SC", "Source Han Serif SC", "STSong", "Georgia", "Times New Roman", serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-serif);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ===== Animated gradient background ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(34,211,238,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 70% at 80% 70%, rgba(168,85,247,.10) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 50% 40%, rgba(236,72,153,.06) 0%, transparent 50%);
+    animation: bgShift 18s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes bgShift {
+    0% {
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(34,211,238,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 80% 70%, rgba(168,85,247,.10) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 50% 40%, rgba(236,72,153,.06) 0%, transparent 50%);
+    }
+    33% {
+      background:
+        radial-gradient(ellipse 70% 50% at 70% 20%, rgba(34,211,238,.14) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 30% 60%, rgba(168,85,247,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 60% 80%, rgba(236,72,153,.08) 0%, transparent 50%);
+    }
+    66% {
+      background:
+        radial-gradient(ellipse 60% 70% at 50% 80%, rgba(34,211,238,.10) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 50% at 60% 30%, rgba(168,85,247,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 60% at 20% 50%, rgba(236,72,153,.10) 0%, transparent 50%);
+    }
+    100% {
+      background:
+        radial-gradient(ellipse 75% 55% at 40% 15%, rgba(34,211,238,.13) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 75% at 75% 65%, rgba(168,85,247,.09) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 45% at 45% 55%, rgba(236,72,153,.07) 0%, transparent 50%);
+    }
+  }
+
+  /* ===== Content sits above the animated bg ===== */
+  .container { position: relative; z-index: 1; }
+  section { position: relative; z-index: 1; }
+  footer { position: relative; z-index: 1; }
+  .hero { position: relative; z-index: 1; }
+
+  /* ===== Layout ===== */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== Header / Hero ===== */
+  .hero {
+    padding: 100px 0 64px;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 50%, #a78bfa 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    font-size: 40px;
+    color: #0c0c0c;
+    font-weight: 700;
+    font-family: var(--font-serif);
+    box-shadow: 0 0 48px var(--accent-glow);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .hero .tagline {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 32px;
+  }
+
+  .hero .divider {
+    width: 48px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 999px;
+    margin: 0 auto;
+  }
+
+  /* ===== Sections ===== */
+  section {
+    padding: 48px 0;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    backdrop-filter: blur(12px);
+    transition: border-color .3s ease, box-shadow .3s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(255,255,255,.14);
+    box-shadow: 0 0 40px rgba(34,211,238,.06);
+  }
+
+  /* ===== About / Self-intro ===== */
+  .about p {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  .about p + p {
+    margin-top: 18px;
+  }
+
+  .highlight {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ===== Temple Lake ===== */
+  .temple-lake .card p {
+    font-size: 1.1rem;
+    color: #c4c4cc;
+    line-height: 2.1;
+    text-align: justify;
+  }
+
+  .temple-lake .card p::first-letter {
+    font-size: 2.6rem;
+    float: left;
+    line-height: 1;
+    margin-right: 10px;
+    margin-top: 4px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== Social ===== */
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all .3s ease;
+    cursor: pointer;
+  }
+
+  .social-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(34,211,238,.15);
+  }
+
+  .social-link .icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== Stats ===== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 48px 0;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align: center;
+    padding: 48px 0 40px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    opacity: .7;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 640px) {
+    .hero { padding: 64px 0 40px; }
+    .card { padding: 24px; }
+    .stats { grid-template-columns: 1fr; gap: 16px; }
+    .social-links { flex-direction: column; align-items: center; }
+    .social-link { width: 100%; justify-content: center; }
+    .temple-lake .card p { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="avatar">J</div>
+      <h1>Jane</h1>
+      <p class="tagline">医疗软件开发工程师 · 用代码守护健康</p>
+      <div class="divider"></div>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <div class="container">
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number">8+</div>
+        <div class="stat-label">年开发经验</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">20+</div>
+        <div class="stat-label">医疗项目交付</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">对代码的热爱</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关于我 -->
+  <section class="about">
+    <div class="container">
+      <p class="section-label">About</p>
+      <div class="card">
+        <p>
+          你好，我是 <span class="highlight">Jane</span>。
+        </p>
+        <p>
+          我是一名专注于医疗信息化领域的软件工程师，致力于让技术真正走进诊室、病房和千家万户。
+          我相信每一行代码背后都承载着一份对生命的尊重——无论是电子病历系统的流畅交互，
+          还是医疗影像平台的高效渲染，抑或是远程问诊背后的实时通信，我始终追求精准、可靠与优雅的工程实践。
+        </p>
+        <p>
+          工作之外，我是一个安静的人。喜欢在清晨跑步，喜欢在周末泡一杯茶读技术博客，
+          也喜欢在深夜写一段让自己满意的代码。我相信好软件像好医生一样——它不喧哗，却始终在那里，可靠地运转。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 庙湖 -->
+  <section class="temple-lake">
+    <div class="container">
+      <p class="section-label">庙湖</p>
+      <div class="card">
+        <p>
+          庙湖是我心中一处安静的所在。它不在名胜地图上，却一直在我记忆深处——那是一座小城边缘的湖泊，
+          湖边有一座旧庙，青瓦斑驳，香火稀疏。小时候常跟祖父去那里，他钓鱼，我看水。
+          湖水不深，能看见水草慢慢摆动，偶尔有白鹭掠过，带起一圈圈细密的涟漪。
+          庙里的和尚说，这湖从来没有名字，只是大家都叫它"庙湖"。
+        </p>
+        <p>
+          长大以后，每当我感到疲惫或者焦虑，我就会闭上眼睛，想象自己坐在那座旧庙的石阶上，
+          面前是那片安静的湖水。它提醒我：无论外面的世界多快、多复杂，总有一些东西是慢的、简单的、恒久的。
+          就像好的软件一样——不需要喧哗，只需要静静地做好自己的事。庙湖，是我的原点。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社交媒体 -->
+  <section>
+    <div class="container">
+      <p class="section-label" style="text-align:center;">Connect</p>
+      <div class="social-links">
+        <a class="social-link" href="#" title="GitHub">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z"/></svg>
+          GitHub
+        </a>
+        <a class="social-link" href="#" title="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a class="social-link" href="#" title="Twitter / X">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter
+        </a>
+        <a class="social-link" href="#" title="Email">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Jane · Built with care</p>
+    </div>
+  </footer>
+
+</body>
+</html>
